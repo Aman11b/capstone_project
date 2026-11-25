@@ -4,5 +4,7 @@ export declare const env: {
     readonly nodeEnv: string;
     readonly logLevel: string;
     readonly databaseUrl: string;
+    readonly jwtAccessSecret: string;
+    readonly jwtAccessExpiresIn: string;
 };
 //# sourceMappingURL=env.d.ts.map

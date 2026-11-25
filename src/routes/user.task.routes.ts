@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middleware";
 import {
   createUserTask,
+  deleteUserTask,
   getUserTask,
   getUserTaskById,
   updateUserTask,
@@ -69,5 +70,18 @@ userTaskRouter.patch("/:taskId", async (req, res, next) => {
     });
   } catch (error) {
     next(error);
+  }
+});
+
+userTaskRouter.delete("/:taskId", async (req, res, next) => {
+  try {
+    await deleteUserTask(req.params.taskId, req.user!.userId);
+
+    res.status(200).json({
+      success: true,
+      message: "Task deleted successfully from DB",
+    });
+  } catch (err) {
+    next(err);
   }
 });

@@ -1,6 +1,7 @@
 import { AppError } from "../errors/AppError";
 import {
   createTask,
+  deleteTask,
   fetchTaskByUserId,
   findTaskByIdAndUserId,
   updateTaskTitle,
@@ -57,4 +58,15 @@ export async function updateUserTask(
   }
 
   return task;
+}
+
+export async function deleteUserTask(
+  taskId: string,
+  userId: string,
+): Promise<void> {
+  const deleted = await deleteTask(taskId, userId);
+
+  if (!deleted) {
+    throw new AppError(404, "Task not found");
+  }
 }
