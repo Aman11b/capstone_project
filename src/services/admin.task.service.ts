@@ -1,5 +1,8 @@
 import { AppError } from "../errors/AppError";
-import { findAllTasks } from "../repositories/admin.task.repository";
+import {
+  findAllTasks,
+  updateTaskStatus,
+} from "../repositories/admin.task.repository";
 import { Task } from "../types/task";
 
 type AdminTaskListQuery = {
@@ -35,4 +38,27 @@ export async function getAdminTasks(
   return {
     tasks,
   };
+}
+
+export async function updateAdminTaskStatus(
+  taskId: string,
+  status: unknown,
+): Promise<Task> {
+  if (
+    typeof status !== "string" ||
+    !TASK_STATUS.includes(status as TaskStatus)
+  ) {
+    throw new AppError(
+      400,
+      "Status must be between open, in porgress or resolved",
+    );
+  }
+
+  const task = await updateTaskStatus(taskId, status);
+
+  if (!task) {
+    throw new AppError(404, "Task not found");
+  }
+
+  return task;
 }

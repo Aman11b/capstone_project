@@ -2,7 +2,10 @@ import { Router } from "express";
 import { authenticate } from "../middlewares/auth.middleware";
 import { requireAdmin } from "../middlewares/admin.middleware";
 import { resolve } from "node:dns";
-import { getAdminTasks } from "../services/admin.task.service";
+import {
+  getAdminTasks,
+  updateAdminTaskStatus,
+} from "../services/admin.task.service";
 
 export const adminTaskRouter = Router();
 
@@ -15,6 +18,23 @@ adminTaskRouter.get("/", async (req, resolve, next) => {
     resolve.status(200).json({
       success: true,
       data,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// update task status
+
+adminTaskRouter.patch("/:taskId/status", async (req, res, next) => {
+  try {
+    const task = await updateAdminTaskStatus(
+      req.params.taskId,
+      req.body.status,
+    );
+    res.status(200).json({
+      success: true,
+      data: { task },
     });
   } catch (error) {
     next(error);
